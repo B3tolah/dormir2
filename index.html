@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dormir — film interactif</title>
+<meta name="description" content="Dormir : thriller psychologique interactif à la première personne. Environ 10 minutes. Casque recommandé.">
+<meta name="theme-color" content="#07080b">
+<style>
+:root{--bg:#07080b;--bg2:#0e1016;--fg:#d9dde6;--dim:#7b8294;--accent:#8fb3ff;--warn:#ff6b5e;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg)}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+a{color:var(--accent)}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.center{text-align:center}
+.hidden{display:none!important}
+.clock{font-family:var(--mono);font-size:clamp(3.5rem,16vw,9rem);letter-spacing:.05em;margin:0}
+.clock.glitch{animation:glitch .35s steps(2) 1;color:var(--warn)}
+@keyframes glitch{0%{transform:translateX(0);opacity:1}25%{transform:translateX(-6px);opacity:.6}50%{transform:translateX(5px);opacity:.9}75%{transform:translateX(-2px);opacity:.5}100%{transform:translateX(0);opacity:1}}
+.hero{padding:14vh 0 8vh}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,6vw,3.4rem);margin:.2em 0;letter-spacing:.08em}
+h2{font-family:var(--serif);font-weight:400;letter-spacing:.05em}
+.tag{color:var(--dim);font-family:var(--mono);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}
+.lead{font-size:1.15rem;color:#b6bccb;max-width:56ch;margin:1.2rem auto}
+.btn{display:inline-block;padding:.85em 1.8em;border:1px solid var(--fg);background:transparent;color:var(--fg);font:inherit;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:.2s}
+.btn:hover,.btn:focus-visible{background:var(--fg);color:var(--bg);outline:none}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn.ghost{border-color:var(--dim);color:var(--dim)}
+.btn.sm{padding:.3em .9em}
+section{padding:5vh 0;border-top:1px solid #1a1d27}
+ul.levels{list-style:none;padding:0;font-family:var(--mono)}
+ul.levels li{padding:.4em 0;border-bottom:1px dashed #1f2330;display:flex;gap:1.2em}
+ul.levels b{color:var(--accent);min-width:4.5em}
+.notice{background:var(--bg2);border-left:3px solid var(--warn);padding:1em 1.2em;color:#c3c8d6}
+footer{padding:6vh 0;color:var(--dim);font-size:.85rem;text-align:center}
+.gate{padding:12vh 20px}
+.gate label{display:flex;gap:.7em;align-items:flex-start;margin:1em 0}
+.stage{position:relative;width:100%;max-width:1280px;margin:0 auto;aspect-ratio:16/9;background:#000}
+.stage canvas{width:100%;height:100%;display:block}
+.stage:fullscreen{max-width:none;aspect-ratio:auto;height:100vh}
+.loading{position:absolute;inset:0;display:grid;place-items:center;background:#000;z-index:3}
+.bar{width:min(320px,70%);height:2px;background:#222}
+.bar>i{display:block;height:100%;width:0;background:var(--fg)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-size:.85rem;color:var(--dim);font-family:var(--mono)}
+form fieldset{border:1px solid #1f2330;padding:1em 1.2em;margin:1.2em 0}
+form legend{padding:0 .5em;color:var(--accent)}
+.scale{display:flex;gap:.9em;flex-wrap:wrap}
+.scale label{display:flex;flex-direction:column;align-items:center;font-family:var(--mono);font-size:.85rem;color:var(--dim);cursor:pointer}
+fieldset small{color:var(--dim)}
+textarea,select{width:100%;background:var(--bg2);color:var(--fg);border:1px solid #262b3a;padding:.7em;font:inherit}
+</style>
+</head>
+<body>
+
+<!-- 1. LANDING -->
+<div id="v-home">
+  <header class="hero center wrap">
+    <p class="tag">Film interactif · ~10 min · PFE M2 UI/UX Design</p>
+    <p class="clock" id="clock" aria-label="Heure affichée : 3 h 12">03:12</p>
+    <h1>DORMIR</h1>
+    <p class="lead">Vous n'avez pas dormi depuis quatre jours et un fichier doit être envoyé avant 7 h 00. Le téléphone, l'ordinateur et l'appartement commencent à se dérégler. Il n'y a pas de monstre. Seulement vous.</p>
+    <p><button class="btn" data-go="gate">Commencer</button></p>
+  </header>
+  <main class="wrap">
+    <section>
+      <h2>Comment ça marche</h2>
+      <p>Vous êtes un étudiant sans nom, à la première personne. Cliquez sur les zones actives pour regarder, toucher, vous déplacer. Cinq choix, puis un choix final. Le film retient comment vous avez traité votre personnage toute la nuit : trois fins sont possibles.</p>
+      <ul class="levels">
+        <li><b>03:12</b> Tout semble presque normal.</li>
+        <li><b>03:40</b> Les horloges se contredisent.</li>
+        <li><b>05:00</b> Des messages de contacts inconnus.</li>
+        <li><b>06:30</b> Le reflet a du retard.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Avant de jouer</h2>
+      <p class="notice">Le film simule une privation de sommeil : distorsions visuelles, flashs lumineux, sons soudains. Il peut être inconfortable pour les personnes sensibles à la photosensibilité ou à l'anxiété. Vous pouvez quitter à tout moment. Casque recommandé, pièce sombre, plein écran.</p>
+    </section>
+    <section>
+      <h2>Projet de recherche</h2>
+      <p>Dormir est un projet de fin d'études sur la façon dont une interface qui se dégrade influence la confiance, le sentiment de contrôle et l'empathie. Avec votre accord, quelques données anonymes (choix, temps d'hésitation) sont enregistrées, puis un court questionnaire vous est proposé.</p>
+      <p>Équipe : Maroua Bouhmid, Ibrahim El Youbi, Fatine Mazlati.</p>
+    </section>
+  </main>
+  <footer>Dormir · Projet de fin d'études M2 UI/UX Design</footer>
+</div>
+
+<!-- 2. GATE -->
+<div id="v-gate" class="gate wrap hidden">
+  <p class="tag">Avant de commencer</p>
+  <h2>Dormir</h2>
+  <p class="notice">Effets de distorsion, flashs et sons soudains. Casque recommandé. Vous pouvez quitter à tout moment (touche Échap).</p>
+  <label><input type="checkbox" id="chkWarn"> J'ai lu l'avertissement.</label>
+  <label><input type="checkbox" id="chkData" checked> J'accepte l'enregistrement anonyme de mes choix et temps de réaction pour la recherche (facultatif).</label>
+  <label><input type="checkbox" id="chkMotion"> Réduire les effets de flash (mode confort).</label>
+  <p><button class="btn" id="btnStart" disabled>Lancer le film</button> <button class="btn ghost" data-go="home">Retour</button></p>
+</div>
+
+<!-- 3. PLAYER -->
+<div id="v-play" class="hidden">
+  <div class="toolbar">
+    <span id="status">Chargement…</span>
+    <span><button class="btn ghost sm" id="btnFs">Plein écran</button> <button class="btn ghost sm" id="btnQuit">Quitter</button></span>
+  </div>
+  <div class="stage" id="stage">
+    <div class="loading" id="loading"><div class="center"><p class="tag">03:12</p><div class="bar"><i id="barFill"></i></div></div></div>
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+  </div>
+  <p id="err" class="wrap notice hidden"></p>
+</div>
+
+<!-- 4. SURVEY -->
+<div id="v-survey" class="wrap hidden" style="padding:6vh 20px">
+  <p class="tag">Après le film</p>
+  <h1>Quelques questions</h1>
+  <p>Réponses anonymes, environ 3 minutes.</p>
+  <form id="form" novalidate>
+    <fieldset><legend>Tension ressentie</legend><div class="scale" data-name="tension"></div><small>1 = aucune · 5 = très forte</small></fieldset>
+    <fieldset><legend>Empathie envers le personnage</legend><div class="scale" data-name="empathy"></div><small>1 = aucune · 5 = très forte</small></fieldset>
+    <fieldset><legend>Sentiment de contrôle</legend><div class="scale" data-name="control"></div><small>1 = aucun · 5 = total</small></fieldset>
+    <fieldset><legend>Inconfort (visuel, sonore ou autre)</legend><div class="scale" data-name="discomfort"></div><small>1 = aucun · 5 = très fort</small></fieldset>
+    <fieldset><legend>Quel écran avez-vous cru le plus longtemps ?</legend>
+      <select name="trusted"><option value="">Choisir…</option><option value="room">La pièce</option><option value="phone">Le téléphone</option><option value="computer">L'ordinateur</option><option value="none">Aucun</option></select>
+    </fieldset>
+    <fieldset><legend>La fin obtenue correspondait-elle à votre intention ?</legend><div class="scale" data-name="endingMatch"></div><small>1 = pas du tout · 5 = tout à fait</small></fieldset>
+    <fieldset><legend>Commentaires libres</legend><textarea name="comment" rows="4" maxlength="2000"></textarea></fieldset>
+    <p><button class="btn" type="submit">Envoyer</button> <button type="button" class="btn ghost" data-go="home">Passer</button></p>
+    <p id="msg" role="status"></p>
+  </form>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  /* ===== CONFIG ===== */
+  var BUILD_NAME = "Dormir";        // prefix of Build/<name>.loader.js etc.
+  var GAME_OBJECT = "GameManager";  // Unity GameObject receiving SetVersion / SetComfortMode
+  var API_URL = "/api/submit";      // optional serverless endpoint (see README)
+
+  var $ = function (id) { return document.getElementById(id); };
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+
+  /* ===== views ===== */
+  var views = ["home", "gate", "play", "survey"];
+  function show(name) {
+    views.forEach(function (v) { $("v-" + v).classList.toggle("hidden", v !== name); });
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-go]");
+    if (t) show(t.dataset.go);
+  });
+
+  /* ===== landing clock glitch ===== */
+  var clock = $("clock"), fake = ["03:12", "03:21", "03:40", "02:12"];
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    setInterval(function () {
+      if (Math.random() < 0.25 && !$("v-home").classList.contains("hidden")) {
+        clock.textContent = fake[Math.floor(Math.random() * fake.length)];
+        clock.classList.add("glitch");
+        setTimeout(function () { clock.textContent = "03:12"; clock.classList.remove("glitch"); }, 450);
+      }
+    }, 2500);
+  }
+
+  /* ===== session + A/B ===== */
+  var params = new URLSearchParams(location.search);
+  var session = store.get("dormir.session");
+  if (!session) {
+    session = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()).replace(/[^a-z0-9]/gi, "").slice(0, 16);
+    store.set("dormir.session", session);
+  }
+  // ?v=A (stable interface) or ?v=B (degrading interface) forces a version
+  var version = (params.get("v") || store.get("dormir.version") || "").toUpperCase();
+  if (version !== "A" && version !== "B") version = Math.random() < 0.5 ? "A" : "B";
+  store.set("dormir.version", version);
+
+  var consentData = false, events = [], t0 = 0, done = false, ending = "unknown", instance = null;
+  function log(name, data) { events.push({ t: Math.round(performance.now() - t0), name: String(name), data: data == null ? null : data }); }
+
+  // Called from Unity through the .jslib bridge (see README)
+  window.DormirBridge = {
+    log: function (name, json) { var p = null; try { p = json ? JSON.parse(json) : null; } catch (e) { p = json; } log(name, p); },
+    ending: function (end) { log("ending", { ending: end }); finish(end); }
+  };
+
+  function post(body, beacon) {
+    try {
+      if (beacon && navigator.sendBeacon) return navigator.sendBeacon(API_URL, new Blob([JSON.stringify(body)], { type: "application/json" }));
+      return fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), keepalive: true });
+    } catch (e) { return Promise.reject(e); }
+  }
+
+  /* ===== gate ===== */
+  $("chkWarn").addEventListener("change", function () { $("btnStart").disabled = !this.checked; });
+  $("btnStart").addEventListener("click", function () {
+    consentData = $("chkData").checked;
+    var comfort = $("chkMotion").checked || matchMedia("(prefers-reduced-motion: reduce)").matches;
+    show("play");
+    start(comfort);
+  });
+
+  /* ===== Unity ===== */
+  function showError(msg) {
+    $("loading").classList.add("hidden");
+    $("err").textContent = msg;
+    $("err").classList.remove("hidden");
+  }
+  function start(comfort) {
+    t0 = performance.now();
+    done = false; events = [];
+    $("status").textContent = "Version " + version + " · chargement…";
+    var base = "/Build/" + BUILD_NAME;
+    var config = {
+      dataUrl: base + ".data", frameworkUrl: base + ".framework.js", codeUrl: base + ".wasm",
+      streamingAssetsUrl: "/StreamingAssets", companyName: "Dormir", productName: "Dormir", productVersion: "1.0"
+    };
+    var s = document.createElement("script");
+    s.src = base + ".loader.js";
+    s.onerror = function () { showError("Build Unity introuvable : " + base + ".loader.js. Copiez votre export WebGL dans public/Build/."); };
+    s.onload = function () {
+      createUnityInstance($("unity-canvas"), config, function (p) { $("barFill").style.width = Math.round(p * 100) + "%"; })
+        .then(function (u) {
+          instance = u;
+          $("loading").classList.add("hidden");
+          $("status").textContent = "Version " + version;
+          u.SendMessage(GAME_OBJECT, "SetVersion", version);
+          u.SendMessage(GAME_OBJECT, "SetComfortMode", comfort ? 1 : 0);
+          log("start", { version: version, comfort: comfort });
+        })
+        .catch(function (m) { showError(String(m)); });
+    };
+    document.body.appendChild(s);
+  }
+  $("btnFs").addEventListener("click", function () {
+    var st = $("stage");
+    if (st.requestFullscreen) st.requestFullscreen(); else if (instance) instance.SetFullscreen(1);
+  });
+  $("btnQuit").addEventListener("click", function () { finish("quit"); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !document.fullscreenElement && !$("v-play").classList.contains("hidden")) finish("quit");
+  });
+
+  /* ===== finish -> survey ===== */
+  function finish(end) {
+    if (done) return;
+    done = true; ending = end;
+    var payload = { kind: "events", session: session, version: version, ending: end, durationMs: Math.round(performance.now() - t0), events: events };
+    var after = function () { show("survey"); };
+    if (instance && instance.Quit) { instance.Quit().catch(function () {}); instance = null; }
+    if (!consentData) return after();
+    var p = post(payload);
+    if (p && p.then) p.then(after, after); else after();
+  }
+  window.addEventListener("pagehide", function () {
+    if (!done && consentData && events.length) post({ kind: "events", session: session, version: version, ending: "abandoned", events: events }, true);
+  });
+
+  /* ===== survey ===== */
+  document.querySelectorAll(".scale").forEach(function (box) {
+    for (var i = 1; i <= 5; i++) {
+      var l = document.createElement("label");
+      l.innerHTML = '<input type="radio" name="' + box.dataset.name + '" value="' + i + '"><span>' + i + "</span>";
+      box.appendChild(l);
+    }
+  });
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target, a = {};
+    ["tension", "empathy", "control", "discomfort", "endingMatch"].forEach(function (n) {
+      var c = f.querySelector('input[name="' + n + '"]:checked'); a[n] = c ? Number(c.value) : null;
+    });
+    a.trusted = f.trusted.value || null;
+    a.comment = f.comment.value.trim();
+    var msg = $("msg");
+    fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind: "survey", session: session, version: version, ending: ending, answers: a }) })
+      .then(function (r) { if (!r.ok) throw 0; msg.textContent = "Merci, vos réponses ont été enregistrées."; f.querySelector("button[type=submit]").disabled = true; })
+      .catch(function () { msg.textContent = "Envoi impossible. Réessayez dans un instant."; });
+  });
+})();
+</script>
+</body>
+</html>
